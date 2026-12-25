@@ -1,0 +1,38 @@
+name: Build Windows
+on:
+  push: { branches: [main], tags: ['v*'] }
+  pull_request: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run dist:win
+      - name: Verify executables
+        shell: pwsh
+        run: |
+          foreach ($f in 'release/RankingStudio-Setup.exe','release/RankingStudio-Portable.exe') {
+            if (-not (Test-Path $f) -or (Get-Item $f).Length -eq 0) { throw "Missing $f" }
+          }
+      - uses: actions/upload-artifact@v6
+        with: { name: RankingStudio-Windows-x64, path: release/RankingStudio-*.exe, retention-days: 30, if-no-files-found: error }
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v7
+        with: { name: RankingStudio-Windows-x64 }
+      - env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}', TAG: '${{ github.ref_name }}' }
+        run: |
+          gh release view "$TAG" || gh release create "$TAG" --generate-notes
+          gh release upload "$TAG" *.exe --clobber
