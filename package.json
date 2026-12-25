@@ -1,0 +1,34 @@
+{
+  "name": "ranking-studio",
+  "productName": "Ranking Studio",
+  "version": "1.0.0",
+  "description": "Offline tier list and ranking app",
+  "author": "Ranking Studio",
+  "license": "MIT",
+  "main": "dist-electron/main/main.js",
+  "scripts": {
+    "dev": "npm run build && electron .",
+    "build": "npm run clean && tsc -p tsconfig.main.json && vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint src tests",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dist:win": "npm run build && electron-builder --win --x64 --publish never",
+    "clean": "node -e \"for(const d of ['dist','dist-electron'])require('fs').rmSync(d,{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "45.8.2",
+    "electron-builder": "^26.18.0",
+    "eslint": "^10.17.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

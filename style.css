@@ -1,0 +1,17 @@
+:root{color-scheme:dark;font:14px "Segoe UI",system-ui,sans-serif;background:#1b1d23;color:#e8e9ee}
+body{margin:0}#root{display:flex;height:100vh}
+nav,aside{width:220px;padding:14px;background:#15161b;display:flex;flex-direction:column;gap:8px;overflow:auto}
+nav footer{margin-top:auto;display:flex;gap:8px}h1{font-size:18px}h2{font-size:14px}
+main{flex:1;padding:18px;overflow:auto}header,form{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}header form{margin:0}
+button,.button,input,select,textarea{font:inherit;color:inherit;background:#282b34;border:1px solid #393d49;border-radius:6px;padding:6px 10px}
+button,.button{cursor:pointer}button:disabled{opacity:.4}.on{border-color:#8fb4ff}
+.title{font-size:20px;flex:1}label{display:flex;flex-direction:column;gap:4px}label.button{display:block}
+section{display:flex;margin-bottom:3px;background:#23252d}
+.label{width:150px;padding:6px;display:flex;flex-direction:column;gap:4px;color:#15161b}
+.label input,.label button{background:#ffffff55;border:0;padding:2px 4px;min-width:0}
+.label>input{font-weight:700;font-size:18px;text-align:center}.label div{display:flex;gap:3px}
+.label input[type=color]{width:24px;padding:0}.label input[type=number]{width:46px}
+.zone{flex:1;display:flex;flex-wrap:wrap;gap:4px;padding:4px;min-height:84px;align-content:flex-start}.pool{background:#23252d}
+.tile{width:84px;height:84px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.tile img{max-width:100%;min-height:0;flex:1;object-fit:contain}.tile span{font-size:11px;max-width:100%;overflow-wrap:anywhere}.dim{opacity:.2}
+[role=alert]{color:#ff9c9c}

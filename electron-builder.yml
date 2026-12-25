@@ -1,0 +1,8 @@
+appId: com.rankingstudio.desktop
+productName: Ranking Studio
+directories: { output: release }
+files: [dist/**, dist-electron/**, package.json]
+asar: true
+win: { target: [nsis, portable] }
+nsis: { artifactName: RankingStudio-Setup.exe, oneClick: false, perMachine: false, allowToChangeInstallationDirectory: true }
+portable: { artifactName: RankingStudio-Portable.exe }
